@@ -1,0 +1,69 @@
+services:
+  onecare-blazor:
+    image: longnguyen1331/onecare:latest
+    container_name: onecare-production
+    environment:
+      # ASP.NET/ABP
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+
+      # DB - cập nhật theo thực tế nếu cần
+      - ConnectionStrings__Default=Host=103.95.199.25;Port=5432;Database=postgres;User ID=postgres;Password=newpassword;
+
+      # URL & Auth khớp domain thật, dùng HTTPS
+      - App__SelfUrl=https://onecare.axiswork.vn
+      - App__HealthCheckUrl=/health-status
+      - App__DoctorServiceImageStoragePath=App_Data/BlobStorage/doctor-images
+      - App__GroupServiceImageStoragePath=App_Data/BlobStorage/group-service-images
+      - App__MedicalSpecialtyImageStoragePath=App_Data/BlobStorage/medical-specialty-images
+      - App__TenantImageStoragePath=App_Data/BlobStorage/tenant-images
+      - App__UserAvatarStoragePath=App_Data/BlobStorage/user-avatars
+      - App__BrandingFileStoragePath=App_Data/BlobStorage/branding-files
+      - AuthServer__Authority=https://onecare.axiswork.vn
+      - AuthServer__RequireHttpsMetadata=true
+      - OpenIddict__Applications__onecare_BlazorServerTiered__RootUrl=https://onecare.axiswork.vn
+      - OpenIddict__Applications__onecare_Swagger__RootUrl=https://onecare.axiswork.vn/swagger
+      
+      # OpenIddict Certificate Configuration
+      - OpenIddict__SigningCertificate__FileName=openiddict.pfx
+      - OpenIddict__SigningCertificate__PassPhrase=763941bf-a644-4d24-8766-cd70d9fb7596
+      - OpenIddict__EncryptionCertificate__FileName=openiddict.pfx
+      - OpenIddict__EncryptionCertificate__PassPhrase=763941bf-a644-4d24-8766-cd70d9fb7596
+
+      # Security
+      - App__DisablePII=true
+      - StringEncryption__DefaultPassPhrase=YourRealPassPhraseHere
+
+      # Logging (tuỳ chọn)
+      - Logging__LogLevel__Default=Information
+      - Logging__LogLevel__Microsoft=Warning
+      - Logging__LogLevel__Microsoft.Hosting.Lifetime=Information
+
+    # CHỈ xuất cổng nội bộ để Nginx host proxy vào
+    ports:
+      - "127.0.0.1:5007:80"
+
+    restart: unless-stopped
+
+    volumes:
+      # Ghi log ra ngoài (tạo thư mục trước: mkdir -p /opt/onecare/logs)
+      - ./logs:/app/Logs
+      - ./certs:/app/certs
+      # Mount thư mục files từ host vào container
+      - /onecare/data/files:/app/App_Data/BlobStorage
+
+    networks:
+      - onecare-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health-status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  onecare-network:
+    name: onecare-production-network
+    driver: bridge

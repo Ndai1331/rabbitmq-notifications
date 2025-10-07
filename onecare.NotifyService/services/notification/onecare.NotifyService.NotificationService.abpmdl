@@ -1,0 +1,57 @@
+{
+  "type": "service",
+  "name": "NotificationService",
+  "displayName": "Notification Service",
+  "description": "Service for handling Firebase notifications",
+  "template": "service",
+  "version": "9.3.4",
+  "modules": [
+    {
+      "name": "onecare.NotifyService.NotificationService",
+      "type": "service",
+      "displayName": "Notification Service",
+      "description": "Main notification service module",
+      "path": "onecare.NotifyService.NotificationService",
+      "dependencies": [
+        "Volo.Abp.AspNetCore.Mvc",
+        "Volo.Abp.Autofac",
+        "Volo.Abp.AspNetCore.Serilog",
+        "Volo.Abp.Swashbuckle",
+        "Volo.Abp.EntityFrameworkCore",
+        "Volo.Abp.EventBus.RabbitMQ"
+      ],
+      "features": [
+        "Firebase Notifications",
+        "Event Bus Integration",
+        "Database Management",
+        "Health Checks"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "NotificationService",
+      "displayName": "Notification Service",
+      "description": "Handles Firebase push notifications",
+      "port": 44382,
+      "healthCheckUrl": "/health-status",
+      "swaggerUrl": "/swagger"
+    }
+  ],
+  "databases": [
+    {
+      "name": "Default",
+      "displayName": "Notification Database",
+      "description": "Main database for notification service",
+      "connectionString": "Host=103.95.199.25;Port=5432;Database=notifications;User ID=postgres;Password=newpassword;",
+      "type": "PostgreSQL"
+    },
+    {
+      "name": "OneCareCore",
+      "displayName": "OneCare Core Database",
+      "description": "Read-only connection to OneCare Core database",
+      "connectionString": "Host=103.95.199.25;Port=5432;Database=postgres;User ID=postgres;Password=newpassword;",
+      "type": "PostgreSQL"
+    }
+  ]
+}

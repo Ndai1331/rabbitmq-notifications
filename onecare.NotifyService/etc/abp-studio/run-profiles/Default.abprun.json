@@ -1,0 +1,124 @@
+{
+  "folders": {
+    "items": {
+      "services": {
+        "execution": {
+          "order": 2
+        }
+      },
+      "apps": {
+        "execution": {
+          "order": 0
+        }
+      },
+      "gateways": {
+        "execution": {
+          "order": 1
+        }
+      }
+    }
+  },
+  "applications": {
+    "onecare.NotifyService.AuthServer": {
+      "type": "dotnet-project",
+      "path": "../../../apps/auth-server/onecare.NotifyService.AuthServer/onecare.NotifyService.AuthServer.csproj",
+      "launchUrl": "http://localhost:44351",
+      "kubernetesService": ".*-authserver$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
+      "folder": "apps",
+      "execution": {
+        "order": 3
+      }
+    },
+    "onecare.NotifyService.AuditLoggingService": {
+      "type": "dotnet-project",
+      "path": "../../../services/audit-logging/onecare.NotifyService.AuditLoggingService/onecare.NotifyService.AuditLoggingService.csproj",
+      "launchUrl": "http://localhost:44381",
+      "folder": "services",
+      "kubernetesService": ".*-auditlogging$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
+      "execution": {
+        "order": 0
+      }
+    },
+    "onecare.NotifyService.WebGateway": {
+      "type": "dotnet-project",
+      "path": "../../../gateways/web/onecare.NotifyService.WebGateway/onecare.NotifyService.WebGateway.csproj",
+      "launchUrl": "http://localhost:44354",
+      "kubernetesService": ".*-webgateway$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
+      "folder": "gateways",
+      "execution": {
+        "order": 2
+      }
+    },
+    "onecare.NotifyService.AdministrationService": {
+      "type": "dotnet-project",
+      "path": "../../../services/administration/onecare.NotifyService.AdministrationService/onecare.NotifyService.AdministrationService.csproj",
+      "launchUrl": "http://localhost:44359",
+      "kubernetesService": ".*-administration$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
+      "folder": "services",
+      "execution": {
+        "order": 6
+      }
+    },
+    "onecare.NotifyService.IdentityService": {
+      "type": "dotnet-project",
+      "path": "../../../services/identity/onecare.NotifyService.IdentityService/onecare.NotifyService.IdentityService.csproj",
+      "launchUrl": "http://localhost:44307",
+      "kubernetesService": ".*-identity$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
+      "folder": "services",
+      "execution": {
+        "order": 5
+      }
+    }
+  },
+  "containers":{
+    "serviceName": "NotifyService-Containers",
+    "files": {
+      "../../docker/containers/elasticsearch.yml": {
+      },
+      "../../docker/containers/grafana.yml": {
+      },
+      "../../docker/containers/kibana.yml": {
+      },
+    "../../docker/containers/postgresql.yml": {
+    },
+      "../../docker/containers/prometheus.yml": {
+      },
+      "../../docker/containers/rabbitmq.yml": {
+      },
+      "../../docker/containers/redis.yml": {
+      }
+    }
+  },
+  "tools": {
+    "grafana": {
+      "url": "http://localhost:3001",
+      "relatedContainer": "grafana",
+      "relatedKubernetesService": ".*-grafana$"
+    },
+    "kibana": {
+      "url": "http://localhost:5601",
+      "relatedContainer": "kibana",
+      "relatedKubernetesService": ".*-kibana$"
+    },
+    "prometheus": {
+      "url": "http://localhost:9090",
+      "relatedContainer": "prometheus",
+      "relatedKubernetesService": ".*-prometheus$"
+    },
+    "rabbitmq": {
+      "url": "http://localhost:15672",
+      "relatedContainer": "rabbitmq",
+      "relatedKubernetesService": ".*-rabbitmq$"
+    }
+  }
+}

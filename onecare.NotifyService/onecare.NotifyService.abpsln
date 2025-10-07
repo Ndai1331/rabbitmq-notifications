@@ -1,0 +1,79 @@
+{
+  "id": "e08b26b5-3ae0-4cd6-91ef-f5bd0d36b34d",
+  "template": "microservice",
+  "versions": {
+    "AbpFramework": "9.3.4",
+    "AbpCommercial": "9.3.4",
+    "AbpStudio": "1.3.2",
+    "TargetDotnetFramework": "net9.0"
+  },
+  "folders": {
+    "items": {
+      "services": {},
+      "apps": {},
+      "gateways": {},
+
+    }
+  },
+  "defaultRunProfile": "Default",
+  "runProfiles": {
+    "Default": {
+      "path": "etc/abp-studio/run-profiles/Default.abprun.json"
+    },
+  },
+  "modules": {
+    "onecare.NotifyService.AdministrationService": {
+      "path": "services/administration/onecare.NotifyService.AdministrationService.abpmdl",
+      "folder": "services"
+    },
+    "onecare.NotifyService.IdentityService": {
+      "path": "services/identity/onecare.NotifyService.IdentityService.abpmdl",
+      "folder": "services"
+    },
+    "onecare.NotifyService.AuditLoggingService": {
+      "path": "services/audit-logging/onecare.NotifyService.AuditLoggingService.abpmdl",
+      "folder": "services"
+    },
+    "onecare.NotifyService.AuthServer": {
+      "path": "apps/auth-server/onecare.NotifyService.AuthServer.abpmdl",
+      "folder": "apps"
+    },
+    "onecare.NotifyService.WebGateway": {
+      "path": "gateways/web/onecare.NotifyService.WebGateway.abpmdl",
+      "folder": "gateways"
+    },
+  },
+  "options": {
+    "httpRequests": {
+      "ignoredUrls": [
+      
+      ]
+    }
+  },
+  "creatingStudioConfiguration": {
+    "template": "microservice",
+    "createdAbpStudioVersion": "1.3.2",
+    "uiFramework": "no-ui",
+    "runInstallLibs": "false",
+    "useLocalReferences": "false",
+    "multiTenancy": "false",
+    "includeTests": "true",
+    "dynamicLocalization": "false",
+    "kubernetesConfiguration": "false",
+    "grafanaDashboard": "false",
+    "databaseProvider": "ef",
+    "databaseManagementSystem": "postgresql",
+    "theme": "basic",
+    "themeStyle": "system",
+    "themeMenuPlacement": "side",
+    "mobileFramework": "none",
+    "publicWebsite": "false",
+    "optionalModules": " AuditLogging",
+    "socialLogin": "false",
+    "selectedLanguages": ["English", ],
+    "aspire": "false",
+    "defaultLanguage": "English",
+    "createCommand": "abp new onecare.NotifyService -t microservice --database-provider ef --database-management-system postgresql --theme basic --skip-migrator  --without-cms-kit --dont-run-install-libs --dont-run-bundling --no-social-logins -no-saas -no-gdpr -no-openiddict-admin-ui -no-file-management -no-language-management -no-text-template-management"
+   
+  }
+}

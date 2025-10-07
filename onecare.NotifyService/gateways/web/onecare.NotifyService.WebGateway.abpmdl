@@ -1,0 +1,7 @@
+{
+  "packages": {
+    "onecare.NotifyService.WebGateway": {
+      "path": "onecare.NotifyService.WebGateway/onecare.NotifyService.WebGateway.abppkg"
+    }
+  }
+}

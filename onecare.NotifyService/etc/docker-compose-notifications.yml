@@ -1,0 +1,88 @@
+services:
+  onecare-notifications:
+    image: longnguyen1331/onecare-notifications:latest
+    container_name: onecare-notifications-production
+    environment:
+      # ASP.NET/ABP
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:80
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+
+      # Database Connections
+      - ConnectionStrings__Default=Host=103.95.199.25;Port=5432;Database=NotifyService;User ID=postgres;Password=newpassword;Timeout=240;
+      - ConnectionStrings__OneCareCore=Host=103.95.199.25;Port=5432;Database=postgres;User ID=postgres;Password=newpassword;Timeout=240;
+
+      # Application Configuration
+      - App__CorsOrigins=http://localhost:4200,http://localhost:44392,http://localhost:44378
+      - App__HealthCheckUrl=/health-status
+
+      # RabbitMQ Configuration
+      - RabbitMQ__HostName=rabbitmq
+      - RabbitMQ__Port=5672
+      - RabbitMQ__UserName=guest
+      - RabbitMQ__Password=guest
+      - RabbitMQ__ExchangeName=onecare
+      - RabbitMQ__DeadLetterExchange=onecare.dlx
+      - RabbitMQ__MaxRetries=3
+
+      # Firebase Configuration (sử dụng environment variables hoặc secrets)
+      - Firebase__ServiceAccountPath=/app/firebase/firebase-service-account.json
+      - Firebase__ServiceAccountKey=
+
+      # Logging Configuration
+      - Logging__LogLevel__Default=Information
+      - Logging__LogLevel__Microsoft=Warning
+      - Logging__LogLevel__Microsoft.Hosting.Lifetime=Information
+      - Logging__LogLevel__Volo.Abp=Information
+      - Logging__LogLevel__onecare.NotifyService=Debug
+
+      # ElasticSearch (optional)
+      - ElasticSearch__IsLoggingEnabled=true
+      - ElasticSearch__Url=http://elasticsearch:9200
+
+      # Swagger (disable in production)
+      - Swagger__IsEnabled=false
+
+    # Expose port internally for Nginx proxy
+    ports:
+      - "127.0.0.1:5008:80"
+
+    restart: unless-stopped
+
+    volumes:
+      # Logs
+      - ./logs:/app/Logs
+      # Firebase service account key
+      - ./firebase:/app/firebase:ro
+      # Certificates if needed
+      - ./certs:/app/certs:ro
+
+    networks:
+      - onecare-network
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health-status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '0.5'
+        reservations:
+          memory: 512M
+          cpus: '0.25'
+
+networks:
+  onecare-network:
+    name: onecare-production-network
+    driver: bridge
+    external: true

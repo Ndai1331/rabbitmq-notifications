@@ -1,0 +1,35 @@
+{
+  "packages": {
+    "onecare.NotifyService.AuditLoggingService": {
+      "path": "onecare.NotifyService.AuditLoggingService/onecare.NotifyService.AuditLoggingService.abppkg"
+    },
+    "onecare.NotifyService.AuditLoggingService.Contracts": {
+      "path": "onecare.NotifyService.AuditLoggingService.Contracts/onecare.NotifyService.AuditLoggingService.Contracts.abppkg"
+    },
+    "onecare.NotifyService.AuditLoggingService.Tests": {
+      "path": "onecare.NotifyService.AuditLoggingService.Tests/onecare.NotifyService.AuditLoggingService.Tests.abppkg"
+    }
+  },
+  "imports": {
+    "Volo.Abp.PermissionManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.BlobStoring.Database": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    }
+  }
+}

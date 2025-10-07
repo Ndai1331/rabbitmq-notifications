@@ -1,0 +1,43 @@
+{
+  "packages": {
+    "onecare.NotifyService.AdministrationService": {
+      "path": "onecare.NotifyService.AdministrationService/onecare.NotifyService.AdministrationService.abppkg"
+    },
+    "onecare.NotifyService.AdministrationService.Contracts": {
+      "path": "onecare.NotifyService.AdministrationService.Contracts/onecare.NotifyService.AdministrationService.Contracts.abppkg"
+    },
+    "onecare.NotifyService.AdministrationService.Tests": {
+      "path": "onecare.NotifyService.AdministrationService.Tests/onecare.NotifyService.AdministrationService.Tests.abppkg"
+    }
+  },
+  "imports": {
+    "Volo.Abp.PermissionManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.Identity": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.BlobStoring.Database": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    }
+  }
+}

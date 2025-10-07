@@ -1,0 +1,51 @@
+{
+  "packages": {
+    "onecare.NotifyService.IdentityService": {
+      "path": "onecare.NotifyService.IdentityService/onecare.NotifyService.IdentityService.abppkg"
+    },
+    "onecare.NotifyService.IdentityService.Contracts": {
+      "path": "onecare.NotifyService.IdentityService.Contracts/onecare.NotifyService.IdentityService.Contracts.abppkg"
+    },
+    "onecare.NotifyService.IdentityService.Tests": {
+      "path": "onecare.NotifyService.IdentityService.Tests/onecare.NotifyService.IdentityService.Tests.abppkg"
+    }
+  },
+  "imports": {
+    "Volo.Abp.Identity.Pro": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.OpenIddict": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.Identity": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.OpenIddict.Pro": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.BlobStoring.Database": {
+      "version": "9.3.4",
+      "isInstalled": true
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "9.3.4",
+      "isInstalled": true
+    }
+  }
+}
